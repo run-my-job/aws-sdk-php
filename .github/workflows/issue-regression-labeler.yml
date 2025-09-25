@@ -5,7 +5,7 @@ on:
     types: [opened, edited]
 jobs:
   add-regression-label:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       issues: write
     steps:

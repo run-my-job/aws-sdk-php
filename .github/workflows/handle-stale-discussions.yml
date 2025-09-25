@@ -9,7 +9,7 @@ jobs:
   handle-stale-discussions:
     if: github.repository_owner == 'aws'
     name: Handle stale discussions
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       discussions: write
     steps:

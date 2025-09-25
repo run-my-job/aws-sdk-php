@@ -1,18 +1,14 @@
 name: PHP Composer
 
 # whenever master has a PR or is pushed to
-on:
-  push:
-    branches: [master]
-  pull_request:
-    branches: [master]
+on: push
 
 permissions:
   contents: read
 
 jobs:
   verify-no-models-changes:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     name: Check for model changes
     if: github.event_name == 'pull_request'
     steps:
@@ -30,7 +26,7 @@ jobs:
             exit 1
           fi
   run:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       # for each of the following versions of PHP, with and without --prefer-lowest
       matrix:
@@ -64,7 +60,8 @@ jobs:
         with:
           coverage: xdebug
           php-version: ${{ matrix.php-versions }}
-          ini-values: xdebug.overload_var_dump=0, memory_limit=4G, phar.readonly=false
+          ini-values: xdebug.overload_var_dump=0, memory_limit=4G, 
+            phar.readonly=false
 
       # checkout the codebase from github
       - name: Checkout codebase
@@ -76,11 +73,13 @@ jobs:
 
       # get dependencies
       - name: Install dependencies
-        run: composer update ${{ matrix.composer-options }} --no-interaction --prefer-source
+        run: composer update ${{ matrix.composer-options }} --no-interaction 
+          --prefer-source
 
       # php 8.1+ requirements
       - name: PHP 8.1+ requirements
-        run: composer require --dev phpunit/phpunit "^9.5" guzzlehttp/guzzle "^7.4.5" --no-interaction --prefer-source --with-all-dependencies
+        run: composer require --dev phpunit/phpunit "^9.5" guzzlehttp/guzzle 
+          "^7.4.5" --no-interaction --prefer-source --with-all-dependencies
 
       # run tests
       - name: Run test suite

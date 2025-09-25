@@ -8,7 +8,7 @@ jobs:
     permissions:
       issues: write # to comment on issues (aws-actions/closed-issue-message)
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: aws-actions/closed-issue-message@v2
         with:
